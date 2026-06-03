@@ -1,0 +1,33 @@
+local UIS = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+local player = game.Players.LocalPlayer
+
+local spinning = false
+local spinSpeed = 3000
+local walkSpeed = 50
+
+UIS.InputBegan:Connect(function(input, gp)
+	if gp then return end
+
+	if input.KeyCode == Enum.KeyCode.R then
+		spinning = not spinning
+
+		local char = player.Character
+		if char and char:FindFirstChild("Humanoid") then
+			if spinning then
+				char.Humanoid.WalkSpeed = walkSpeed
+			else
+				char.Humanoid.WalkSpeed = 16 -- ค่าเดิม
+			end
+		end
+	end
+end)
+
+RunService.RenderStepped:Connect(function(dt)
+	if spinning then
+		local char = player.Character
+		if char and char:FindFirstChild("HumanoidRootPart") then
+			char.HumanoidRootPart.CFrame *= CFrame.Angles(0, math.rad(spinSpeed * dt), 0)
+		end
+	end
+end)
